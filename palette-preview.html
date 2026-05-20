@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Пастельные палитры — превью</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: #2a2a2a;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 300;
+    color: #eee;
+  }
+  .page-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: #fff;
+  }
+  .page-sub {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Mockup card ---------- */
+  .palette {
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  }
+  .palette__title-bar {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .palette__title-bar strong {
+    font-weight: 500;
+  }
+  .palette__title-bar span {
+    color: #888;
+    font-size: 11px;
+  }
+
+  /* Mock header */
+  .mock-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mock-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--ink);
+  }
+  .mock-nav {
+    display: flex;
+    gap: 18px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Mock content area */
+  .mock-body {
+    padding: 24px 20px 20px;
+  }
+  .mock-h {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .mock-sub {
+    color: var(--ink-muted);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* Mock product card */
+  .mock-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .mock-img {
+    width: 90px;
+    height: 110px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--line) 100%);
+    border-radius: 2px;
+  }
+  .mock-card__name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .mock-card__price {
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .mock-card__muted {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .mock-sale-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--sale);
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* Buttons */
+  .mock-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 10px 18px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 10px 18px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  /* Swatches strip */
+  .swatches {
+    display: flex;
+    margin-top: 18px;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .swatch {
+    flex: 1;
+    height: 44px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 4px;
+    font-size: 9px;
+    font-family: 'Inter', monospace;
+    letter-spacing: 0.05em;
+    color: rgba(0,0,0,0.55);
+  }
+  .swatch.dark { color: rgba(255,255,255,0.75); }
+
+  /* ---------- Palette definitions ---------- */
+  .p1 {
+    --bg: #fdf2f1; --surface: #ffffff;
+    --ink: #3d2b2b; --ink-muted: #8a7575;
+    --line: #f0d9d6;
+    --accent: #c98b8b; --accent-hover: #b06f6f;
+    --sale: #a85a6b;
+  }
+  .p2 {
+    --bg: #f3f5ef; --surface: #ffffff;
+    --ink: #2f3a2e; --ink-muted: #6f7a6c;
+    --line: #dde3d6;
+    --accent: #9caf88; --accent-hover: #7d9069;
+    --sale: #b87a6a;
+  }
+  .p3 {
+    --bg: #f1f5f9; --surface: #ffffff;
+    --ink: #2a3744; --ink-muted: #6e7c8a;
+    --line: #d8e2ec;
+    --accent: #9bb5cc; --accent-hover: #7a99b3;
+    --sale: #c47d7d;
+  }
+  .p4 {
+    --bg: #fbf7ee; --surface: #ffffff;
+    --ink: #3a342a; --ink-muted: #8a8170;
+    --line: #ece4d2;
+    --accent: #d4b483; --accent-hover: #b8965f;
+    --sale: #b86a5a;
+  }
+  .p5 {
+    --bg: #f5f2f7; --surface: #ffffff;
+    --ink: #34303d; --ink-muted: #7a7585;
+    --line: #e3dde9;
+    --accent: #b6a7c9; --accent-hover: #968aab;
+    --sale: #b07a93;
+  }
+  .p6 {
+    --bg: #fdf3ec; --surface: #ffffff;
+    --ink: #3d2e26; --ink-muted: #8a7468;
+    --line: #f1dccc;
+    --accent: #e0a98a; --accent-hover: #c48868;
+    --sale: #b85a52;
+  }
+  .p7 {
+    --bg: #f4f1ec; --surface: #ffffff;
+    --ink: #2e2c28; --ink-muted: #807b73;
+    --line: #ddd7cc;
+    --accent: #a89c8a; --accent-hover: #8a7e6c;
+    --sale: #a86a5e;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Пастельные палитры</h1>
+<p class="page-sub">Превью для сайта одежды</p>
+
+<div class="grid">
+
+  <!-- 1. Powder Rose -->
+  <div class="palette p1">
+    <div class="palette__title-bar"><strong>1. Powder Rose 🌸</strong><span>пудрово-розовая</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Romantic & Feminine</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Rosé Midi Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#fdf2f1">#fdf2f1</div>
+        <div class="swatch dark" style="background:#3d2b2b">#3d2b2b</div>
+        <div class="swatch" style="background:#f0d9d6">#f0d9d6</div>
+        <div class="swatch dark" style="background:#c98b8b">#c98b8b</div>
+        <div class="swatch dark" style="background:#a85a6b">#a85a6b</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Sage Mist -->
+  <div class="palette p2">
+    <div class="palette__title-bar"><strong>2. Sage Mist 🌿</strong><span>шалфейно-зелёная</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Calm & Natural</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Sage Linen Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#f3f5ef">#f3f5ef</div>
+        <div class="swatch dark" style="background:#2f3a2e">#2f3a2e</div>
+        <div class="swatch" style="background:#dde3d6">#dde3d6</div>
+        <div class="swatch dark" style="background:#9caf88">#9caf88</div>
+        <div class="swatch dark" style="background:#b87a6a">#b87a6a</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Sky Linen -->
+  <div class="palette p3">
+    <div class="palette__title-bar"><strong>3. Sky Linen 💧</strong><span>небесно-голубая</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Fresh & Minimal</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Cloud Cotton Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#f1f5f9">#f1f5f9</div>
+        <div class="swatch dark" style="background:#2a3744">#2a3744</div>
+        <div class="swatch" style="background:#d8e2ec">#d8e2ec</div>
+        <div class="swatch dark" style="background:#9bb5cc">#9bb5cc</div>
+        <div class="swatch dark" style="background:#c47d7d">#c47d7d</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Vanilla Cream -->
+  <div class="palette p4">
+    <div class="palette__title-bar"><strong>4. Vanilla Cream 🌾</strong><span>ванильно-кремовая</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Warm & Cozy</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Vanilla Silk Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#fbf7ee">#fbf7ee</div>
+        <div class="swatch dark" style="background:#3a342a">#3a342a</div>
+        <div class="swatch" style="background:#ece4d2">#ece4d2</div>
+        <div class="swatch dark" style="background:#d4b483">#d4b483</div>
+        <div class="swatch dark" style="background:#b86a5a">#b86a5a</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Lavender Haze -->
+  <div class="palette p5">
+    <div class="palette__title-bar"><strong>5. Lavender Haze 💜</strong><span>лавандовая</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Refined & Boutique</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Lavender Silk Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#f5f2f7">#f5f2f7</div>
+        <div class="swatch dark" style="background:#34303d">#34303d</div>
+        <div class="swatch" style="background:#e3dde9">#e3dde9</div>
+        <div class="swatch dark" style="background:#b6a7c9">#b6a7c9</div>
+        <div class="swatch dark" style="background:#b07a93">#b07a93</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Peach Sorbet -->
+  <div class="palette p6">
+    <div class="palette__title-bar"><strong>6. Peach Sorbet 🍑</strong><span>персиковая</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Warm & Inviting</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Peach Cotton Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#fdf3ec">#fdf3ec</div>
+        <div class="swatch dark" style="background:#3d2e26">#3d2e26</div>
+        <div class="swatch" style="background:#f1dccc">#f1dccc</div>
+        <div class="swatch dark" style="background:#e0a98a">#e0a98a</div>
+        <div class="swatch dark" style="background:#b85a52">#b85a52</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Greige Stone -->
+  <div class="palette p7">
+    <div class="palette__title-bar"><strong>7. Greige Stone 🐚</strong><span>серо-бежевая</span></div>
+    <div class="mock-header">
+      <div class="mock-logo">ATELIER</div>
+      <div class="mock-nav"><span>SHOP</span><span>NEW</span><span>SALE</span></div>
+    </div>
+    <div class="mock-body">
+      <h2 class="mock-h">Spring Collection</h2>
+      <div class="mock-sub">Neutral & Scandinavian</div>
+      <div class="mock-card">
+        <div class="mock-img"></div>
+        <div>
+          <div class="mock-card__muted">Платье</div>
+          <div class="mock-card__name">Stone Wool Dress</div>
+          <div class="mock-card__price">12 800 ₽</div>
+        </div>
+        <div class="mock-sale-badge">Sale</div>
+      </div>
+      <div class="mock-btns">
+        <button class="btn-primary">В корзину</button>
+        <button class="btn-ghost">Подробнее</button>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#f4f1ec">#f4f1ec</div>
+        <div class="swatch dark" style="background:#2e2c28">#2e2c28</div>
+        <div class="swatch" style="background:#ddd7cc">#ddd7cc</div>
+        <div class="swatch dark" style="background:#a89c8a">#a89c8a</div>
+        <div class="swatch dark" style="background:#a86a5e">#a86a5e</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

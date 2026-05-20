@@ -1,0 +1,7 @@
+__pycache__
+*.pyc
+.venv
+venv
+shop.db
+.DS_Store
+uploads/
